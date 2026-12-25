@@ -1,6 +1,11 @@
-FROM n8nio/n8n:nightly
+FROM alpine:3.21 AS alpine
+FROM docker.io/n8nio/n8n:nightly
 
 USER root
+
+# Restore apk from the Alpine base stage
+COPY --from=alpine /sbin/apk /sbin/apk
+COPY --from=alpine /usr/lib/libapk.so* /usr/lib/
 
 RUN apk update && apk add --no-cache \
   python3 \
